@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Ledger</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <header class="auth-brand"><span class="brand-mark">L</span><span>Ledger</span></header>
+    <section class="auth-card">
+      <h1>Welcome to Ledger</h1>
+      <p class="intro">Sign in to manage your personal finances.</p>
+      <nav class="auth-tabs" aria-label="Account options">
+        <button type="button" class="active" data-mode="login">Sign in</button>
+        <button type="button" data-mode="register">Create account</button>
+        <button type="button" data-mode="setup">Set password</button>
+      </nav>
+      <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+
+      <form id="loginForm" class="auth-form">
+        <label>Email<input name="email" type="email" autocomplete="username" required maxlength="150"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="auth-submit" type="submit">Sign in</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>Name<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+        <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+        <small>Use at least 12 characters. Passwords are securely hashed before storage.</small>
+        <button class="auth-submit" type="submit">Create account</button>
+      </form>
+
+      <form id="setupForm" class="auth-form hidden">
+        <p class="setup-note">For an existing passwordless account, enter its email, the one-time setup token provided by the system administrator, and your new password.</p>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+        <label>Setup token<input name="setup_token" type="password" autocomplete="off" required></label>
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+        <label>Confirm new password<input name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+        <button class="auth-submit" type="submit">Set password</button>
+      </form>
+    </section>
+    <footer>Private, password-protected access to your finance records.</footer>
+  </main>
+  <script src="/auth.js"></script>
+</body>
+</html>
